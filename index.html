@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="放課後リンクは、高校生が勉強や学校生活、趣味について気軽に情報交換できる掲示板です。">
+  <title>放課後リンク | 放課後の、ちょっとしたつながり。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="放課後リンク ホーム">
+      <span class="brand-mark">放</span>
+      <span class="brand-name">放課後<span>リンク</span><small>AFTER SCHOOL COMMUNITY</small></span>
+    </a>
+    <nav class="header-nav" aria-label="メインメニュー">
+      <a href="#feed">掲示板</a>
+      <a href="#about">このサイトについて</a>
+    </nav>
+    <button class="button button-primary header-post" id="openPostTop">＋ 投稿する</button>
+    <button class="menu-button" id="menuButton" aria-label="メニュー">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR AFTER SCHOOL, YOUR COMMUNITY</div>
+        <h1>放課後の、<br><span class="highlight">ちょっとした</span><br>つながり。</h1>
+        <p>勉強の「わからない」も、学校の「聞いてほしい」も。<br>同じ高校生同士で、気軽に話してみよう。</p>
+        <div class="hero-actions">
+          <button class="button button-primary button-large" id="openPostHero">投稿してみる <span>↗</span></button>
+          <a class="text-link" href="#feed">みんなの投稿を見る ↓</a>
+        </div>
+        <div class="hero-note"><span class="tiny-spark">✳</span> ニックネームで参加できる高校生向け掲示板</div>
+      </div>
+      <div class="hero-art" aria-label="放課後リンクのイメージ">
+        <div class="art-sun"></div>
+        <div class="art-card art-card-one"><span class="art-icon">📚</span><b>テスト勉強</b><small>一緒にがんばろう！</small></div>
+        <div class="art-card art-card-two"><span class="art-icon">🎧</span><b>好きな音楽</b><small>おすすめ教えて！</small></div>
+        <div class="art-card art-card-three"><span class="art-icon">💬</span><b>ちょっと相談</b><small>ここで話してみよう</small></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-caption">放課後を、もっとおもしろく。</div>
+        <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+      </div>
+    </section>
+
+    <section class="quick-stats" aria-label="サイトの特徴">
+      <div><strong>01</strong><span>気軽に質問</span></div>
+      <div><strong>02</strong><span>好きでつながる</span></div>
+      <div><strong>03</strong><span>みんなで解決</span></div>
+      <div class="stats-message">小さな疑問も、ここなら聞ける。</div>
+    </section>
+
+    <section class="content-section" id="feed">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">COMMUNITY BOARD</div>
+          <h2>みんなの掲示板<span class="heading-dot">.</span></h2>
+          <p>気になる話題を見つけて、参加してみよう。</p>
+        </div>
+        <button class="button button-primary desktop-post" id="openPostFeed">＋ 新しい投稿</button>
+      </div>
+
+      <div class="board-layout">
+        <aside class="sidebar">
+          <div class="side-label">CATEGORY <span>ジャンル</span></div>
+          <button class="category-button active" data-category="すべて"><span>✳</span> すべて <small id="countAll">0</small></button>
+          <button class="category-button" data-category="勉強・テスト"><span>📚</span> 勉強・テスト</button>
+          <button class="category-button" data-category="学校生活"><span>🏫</span> 学校生活</button>
+          <button class="category-button" data-category="友達・相談"><span>☁️</span> 友達・相談</button>
+          <button class="category-button" data-category="趣味・ゲーム"><span>🎮</span> 趣味・ゲーム</button>
+          <button class="category-button" data-category="その他"><span>💡</span> その他</button>
+          <div class="sidebar-tip">
+            <span class="tip-icon">✦</span>
+            <b>気持ちよく使うために</b>
+            <p>個人情報を書かず、相手を思いやった言葉で交流しよう。</p>
+            <a href="#safety">利用上の注意を見る →</a>
+          </div>
+        </aside>
+
+        <div class="feed-main">
+          <div class="feed-toolbar">
+            <div class="feed-tabs">
+              <button class="feed-tab active" data-sort="new">新着</button>
+              <button class="feed-tab" data-sort="popular">人気</button>
+              <button class="feed-tab" data-sort="unsolved">回答募集中</button>
+            </div>
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="キーワードで検索" aria-label="投稿を検索"></label>
+          </div>
+          <div class="feed-info"><span id="feedTitle">すべての投稿</span><span id="postCount">0件</span></div>
+          <div id="postList" class="post-list" aria-live="polite"></div>
+          <div id="emptyState" class="empty-state hidden"><span>✳</span><h3>まだ投稿がありません</h3><p>最初の投稿をしてみよう！</p><button class="button button-primary" id="emptyPost">投稿する</button></div>
+          <p class="local-notice">※このデモの投稿データは、現在使用しているブラウザ内に保存されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark">放</div>
+      <div><div class="eyebrow">ABOUT HOUKAGO LINK</div><h2>ひとりの「？」が、<br>みんなの「なるほど！」に。</h2>
+      <p>放課後リンクは、高校生が勉強や学校生活、趣味について情報交換するための掲示板です。知らない誰かの投稿が、新しい発見につながるかもしれません。</p></div>
+      <div class="about-points"><div><b>01</b><span>聞いてみる</span></div><div><b>02</b><span>答えてみる</span></div><div><b>03</b><span>一緒に解決</span></div></div>
+    </section>
+
+    <section class="safety-section" id="safety">
+      <div class="safety-icon">♡</div>
+      <div><b>安心して使うための約束</b><p>本名・住所・電話番号・学校名・SNSアカウントなど、個人を特定できる情報は投稿しないでください。相手を傷つける言葉や、不適切な内容の投稿は避けましょう。困った投稿を見つけたら報告してください。</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">放</span><span class="brand-name">放課後<span>リンク</span><small>AFTER SCHOOL COMMUNITY</small></span></a>
+    <span>© 2026 放課後リンク　|　高校生向け掲示板デモ</span>
+    <a href="#safety">利用上の注意 ↑</a>
+  </footer>
+
+  <dialog id="postDialog" class="modal">
+    <form id="postForm" class="modal-card">
+      <div class="modal-heading"><div><div class="eyebrow">NEW POST</div><h2>投稿をつくる</h2></div><button type="button" class="close-button" data-close="postDialog" aria-label="閉じる">×</button></div>
+      <label>ニックネーム <input name="nickname" maxlength="16" placeholder="例：放課後の学生" required></label>
+      <label>ジャンル
+        <select name="category" required><option value="勉強・テスト">📚 勉強・テスト</option><option value="学校生活">🏫 学校生活</option><option value="友達・相談">☁️ 友達・相談</option><option value="趣味・ゲーム">🎮 趣味・ゲーム</option><option value="その他">💡 その他</option></select>
+      </label>
+      <label>タイトル <input name="title" maxlength="50" placeholder="何について話したい？" required></label>
+      <label>本文 <textarea name="body" rows="5" maxlength="600" placeholder="聞きたいことや共有したいことを書いてね（600文字まで）" required></textarea></label>
+      <label class="check-label"><input type="checkbox" name="agree" required> 個人情報や人を傷つける内容を書いていないことを確認しました。</label>
+      <p class="form-note">投稿はこのブラウザ内に保存されます。公開サーバー上で他の人と共有される機能はまだありません。</p>
+      <button class="button button-primary button-full" type="submit">投稿する ↗</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal">
+    <div class="modal-card detail-card">
+      <div class="modal-heading"><div><div class="eyebrow">POST DETAIL</div><h2>投稿の詳細</h2></div><button type="button" class="close-button" data-close="detailDialog" aria-label="閉じる">×</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

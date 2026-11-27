@@ -1,0 +1,12 @@
+{
+  "name": "houkago-link",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高校生向け掲示板 放課後リンク",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
